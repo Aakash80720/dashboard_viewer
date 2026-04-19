@@ -1,0 +1,174 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.lab-bg::before {
+  overflow: hidden;
+  max-width: 100vw;
+  max-height: 100vh;
+  box-sizing: border-box;
+}
+
+:root {
+  --font-instrument: "Instrument Serif", Georgia, serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-jetbrains: "JetBrains Mono", "Courier New", monospace;
+
+  --cell-size: 80px;
+  --grid-cols: 12;
+  --sidebar-width: 220px;
+  --panel-width: 320px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #F8F7F4;
+  color: #1A1916;
+  font-family: var(--font-jakarta);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9C5BB;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9C9890;
+}
+
+.font-display {
+  font-family: var(--font-instrument);
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains);
+}
+
+/* Dashboard canvas grid */
+.canvas-grid {
+  background-color: #F8F7F4;
+  background-image:
+    radial-gradient(circle, #C9C5BB 1px, transparent 1px);
+  background-size: var(--cell-size) var(--cell-size);
+  background-position: 0 0;
+}
+
+/* Widget drag ghost */
+.widget-dragging {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Smooth widget transitions */
+.widget-card {
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.widget-card:hover {
+  box-shadow: 0 4px 16px rgba(26, 25, 22, 0.1), 0 1px 4px rgba(26, 25, 22, 0.06);
+}
+
+/* Recharts overrides */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #E5E2DA;
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+/* Selection outline */
+.widget-selected {
+  outline: 2px solid #C9920A;
+  outline-offset: 2px;
+}
+
+/* Resize handle */
+.resize-handle {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  cursor: se-resize;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.widget-card:hover .resize-handle,
+.widget-selected .resize-handle {
+  opacity: 1;
+}
+
+/* Drop zone */
+.dropzone-active {
+  border-color: #C9920A !important;
+  background-color: #FBF3DC !important;
+}
+
+/* Sidebar active */
+.nav-active {
+  background-color: #F2F0EB;
+  color: #1A1916;
+  font-weight: 500;
+}
+
+/* Table styles */
+.data-table th {
+  font-family: var(--font-jetbrains);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6B6861;
+}
+
+.data-table td {
+  font-family: var(--font-jetbrains);
+  font-size: 12px;
+  color: #1A1916;
+}
+
+/* Number cells */
+.cell-number {
+  font-family: var(--font-jetbrains);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animate stagger children */
+.stagger-children > * {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
